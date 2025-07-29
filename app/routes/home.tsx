@@ -1,4 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import garden from '/images/garden.jpg?url';
+import lavenderField from '/images/lavenderField.jpg?url';
+import mountainSunrise from '/images/mountainSunrise.jpg?url';
+import london from '/images/london.jpg?url';
+import spain from '/images/spain.jpg?url';
 
 // Main App component for the Pomodoro Stopwatch
 const App = () => {
@@ -12,8 +17,8 @@ const App = () => {
     const [messageBoxVisible, setMessageBoxVisible] = useState<boolean>(false); // Controls visibility of the custom message box
     const [messageBoxText, setMessageBoxText] = useState<string>(''); // Text content for the custom message box
     const [selectedBreakFactor, setSelectedBreakFactor] = useState<number>(0.5); // State for break percentage (0.5 for 50%)
-    // Default background (Mountain Lake image)
-    const [selectedBackground, setSelectedBackground] = useState<string>('https://images.unsplash.com/photo-1518092440938-16e10399042c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); 
+    // Default background (Mountain Sunrise image)
+    const [selectedBackground, setSelectedBackground] = useState<string>(mountainSunrise); 
 
     // Refs to hold mutable values that don't trigger re-renders, like interval IDs
     const timerIntervalRef = useRef<number | null>(null);
@@ -26,12 +31,16 @@ const App = () => {
 
     // Array of background image options (reverted to static images)
     const backgroundOptions = [
-        { label: 'Nature: Mountain Lake', url: 'https://images.unsplash.com/photo-1518092440938-16e10399042c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
-        { label: 'Nature: Forest Path', url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-        { label: 'Nature: Desert Sunset', url: 'https://images.unsplash.com/photo-1506187315510-482a893459c0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
-        { label: 'City: New York City Night', url: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2044&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-        { label: 'City: Tokyo Street', url: 'https://images.unsplash.com/photo-1540316527506-5321f55811c7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
-        { label: 'City: London Big Ben', url: 'https://images.unsplash.com/photo-1594914101683-9366113b28b6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
+        { label: 'Garden', url: garden }, // New URL
+        { label: 'Lavender Field', url: lavenderField }, // New URL
+        { label: 'London', url: london }, // New URL
+        { label: 'Spain', url: spain }, // New URL
+        { label: 'Mountain Sunrise', url: mountainSunrise }, // New URL
+        // { label: 'Nature: Forest Path', url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+        // { label: 'Nature: Desert Sunset', url: 'https://images.unsplash.com/photo-1506187315510-482a893459c0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
+        // { label: 'City: New York City Night', url: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2044&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
+        // { label: 'City: Tokyo Street', url: 'https://images.unsplash.com/photo-1540316527506-5321f55811c7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
+        // { label: 'City: London Big Ben', url: 'https://images.unsplash.com/photo-1594914101683-9366113b28b6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
     ];
 
     /**
@@ -368,7 +377,7 @@ const App = () => {
     return (
         <div
             className="relative flex flex-col items-center justify-center min-h-screen p-4 font-inter bg-cover bg-center transition-all duration-500 ease-in-out"
-            style={{ backgroundImage: `url('${selectedBackground}')` }} // Use selectedBackground state
+            style={{ backgroundImage: `url(${selectedBackground})` }} // Use selectedBackground state
         >
             {/* Overlay for text visibility */}
             <div className="absolute inset-0 bg-black opacity-40"></div>
