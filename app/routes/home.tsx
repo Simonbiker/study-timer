@@ -17,8 +17,18 @@ const App = () => {
     const [messageBoxVisible, setMessageBoxVisible] = useState<boolean>(false); // Controls visibility of the custom message box
     const [messageBoxText, setMessageBoxText] = useState<string>(''); // Text content for the custom message box
     const [selectedBreakFactor, setSelectedBreakFactor] = useState<number>(0.5); // State for break percentage (0.5 for 50%)
+
+    // Array of background image options (reverted to static images)
+    const backgroundOptions = [
+        { label: 'Garden', url: garden, textColor: 'text-white'  }, 
+        { label: 'Lavender Field', url: lavenderField, textColor: 'text-gray-900'  }, 
+        { label: 'London', url: london, textColor: 'text-white'  }, 
+        { label: 'Spain', url: spain, textColor: 'text-gray-900'  }, 
+        { label: 'Mountain Sunrise', url: mountainSunrise, textColor: 'text-white'  }, 
+    ];
+
     // Default background (Mountain Sunrise image)
-    const [selectedBackground, setSelectedBackground] = useState<string>(mountainSunrise); 
+    const [selectedBackground, setSelectedBackground] = useState<{ url: string; textColor: string }>(backgroundOptions[0]); // Default background with text color
 
     // Refs to hold mutable values that don't trigger re-renders, like interval IDs
     const timerIntervalRef = useRef<number | null>(null);
@@ -29,19 +39,7 @@ const App = () => {
     // New constant for minimum break duration (2 minutes in milliseconds)
     const MIN_BREAK_DURATION_MS: number = 2 * 60 * 1000;
 
-    // Array of background image options (reverted to static images)
-    const backgroundOptions = [
-        { label: 'Garden', url: garden }, // New URL
-        { label: 'Lavender Field', url: lavenderField }, // New URL
-        { label: 'London', url: london }, // New URL
-        { label: 'Spain', url: spain }, // New URL
-        { label: 'Mountain Sunrise', url: mountainSunrise }, // New URL
-        // { label: 'Nature: Forest Path', url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-        // { label: 'Nature: Desert Sunset', url: 'https://images.unsplash.com/photo-1506187315510-482a893459c0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
-        // { label: 'City: New York City Night', url: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2044&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' },
-        // { label: 'City: Tokyo Street', url: 'https://images.unsplash.com/photo-1540316527506-5321f55811c7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
-        // { label: 'City: London Big Ben', url: 'https://images.unsplash.com/photo-1594914101683-9366113b28b6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' }, // New URL
-    ];
+    // const [selectedBackground, setSelectedBackground] = useState<{ url: string, textColor: string }>(backgroundOptions[0]); 
 
     /**
      * Formats milliseconds into a human-readable string (MM:SS).
@@ -377,17 +375,17 @@ const App = () => {
     return (
         <div
             className="relative flex flex-col items-center justify-center min-h-screen p-4 font-inter bg-cover bg-center transition-all duration-500 ease-in-out"
-            style={{ backgroundImage: `url(${selectedBackground})` }} // Use selectedBackground state
+            style={{ backgroundImage: `url(${selectedBackground.url})` }} // Use selectedBackground state
         >
             {/* Overlay for text visibility */}
             <div className="absolute inset-0 bg-black opacity-40"></div>
 
-            <div className="relative z-10 bg-gray-900/50 rounded-3xl shadow-xl p-10 w-full max-w-2xl flex flex-col gap-6 text-white">
+            <div className={`relative z-10 rounded-3xl shadow-xl p-10 w-full max-w-full flex flex-col gap-6 ${selectedBackground.textColor}`}>
                 {/* Intro Panel */}
-                <div className="bg-cyan-50/80 rounded-2xl p-6 mb-6 text-left shadow-md text-gray-900">
-                    <h2 className="text-center text-3xl font-bold text-teal-800 mb-2">Pomodoro Stop watch</h2>
-                    <h3 className="text-center text-xl font-semibold text-teal-600 mb-4">with a twist.</h3>
-                    <p className="text-gray-700 text-base leading-relaxed">
+                <div className="p-6 mb-6 text-left shadow-md text-white">
+                    <h1 className={`text-center text-8xl font-bold  mb-2`}>Pomodoro Stop Watch</h1>
+                    <h3 className={`text-center text-xl font-semibold mb-4`}>with a twist.</h3>
+                    <p className={`text-base leading-relaxed`}>
                         Start the timer and press stop the moment you get distracted.
                         The rest time is 50% of that time. Complete as many rounds as you can.
                         If it's break time, stop what you're doing and take a break.
@@ -396,40 +394,46 @@ const App = () => {
                 </div>
 
                 {/* Main Timer Section */}
-                <h1 className="text-3xl font-bold text-gray-100 text-center">Study & Break Timer</h1> {/* Added text-center */}
-                {/* Break Duration Selector */}
-                <div className="flex flex-col md:flex-row items-center justify-center gap-2 mb-4">
-                    <label htmlFor="breakDurationSelect" className="text-gray-200 text-lg whitespace-nowrap">Break Duration:</label>
-                    <select
-                        id="breakDurationSelect"
-                        className="p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full md:w-auto bg-gray-700 text-white"
-                        value={selectedBreakFactor}
-                        onChange={(e) => setSelectedBreakFactor(parseFloat(e.target.value))}
-                        disabled={timerState !== 'idle'} // Only allow changing when idle
-                    >
-                        <option value={0.25}>25% of Study Time</option>
-                        <option value={0.5}>50% of Study Time</option>
-                        <option value={0.75}>75% of Study Time</option>
-                        <option value={1}>100% of Study Time</option>
-                    </select>
+                <h1 className={`text-3xl font-bold text-center`}>Study & Break Timer</h1> {/* Added text-center */}
+                <div className="flex flex-row items-center justify-center flex-wrap gap-6 mb-4">
+                    {/* Break Duration Selector */}
+                    <div className="flex items-center gap-2">
+                        <label htmlFor="breakDurationSelect" className="text-gray-200 text-lg whitespace-nowrap">Break Duration:</label>
+                        <select
+                            id="breakDurationSelect"
+                            className="p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full md:w-auto bg-gray-700 text-white"
+                            value={selectedBreakFactor}
+                            onChange={(e) => setSelectedBreakFactor(parseFloat(e.target.value))}
+                            disabled={timerState !== 'idle'} // Only allow changing when idle
+                        >
+                            <option value={0.25}>25% of Study Time</option>
+                            <option value={0.5}>50% of Study Time</option>
+                            <option value={0.75}>75% of Study Time</option>
+                            <option value={1}>100% of Study Time</option>
+                        </select>
+                    </div>
+
+                    {/* Background Selector */}
+                    <div className="flex items-center gap-2">
+                        <label htmlFor="backgroundSelect" className="text-gray-200 text-lg whitespace-nowrap">Background:</label>
+                        <select
+                            id="backgroundSelect"
+                            className="p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full md:w-auto bg-gray-700 text-white"
+                            value={selectedBackground.url}
+                            onChange={(e) => {
+                                const selected = backgroundOptions.find(option => option.url === e.target.value);
+                                if (selected) setSelectedBackground(selected);
+                            }}
+                        >
+                            {backgroundOptions.map((option, index) => (
+                                <option key={index} value={option.url}>
+                                    {option.label}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
                 </div>
 
-                {/* Background Selector */}
-                <div className="flex flex-col md:flex-row items-center justify-center gap-2 mb-4">
-                    <label htmlFor="backgroundSelect" className="text-gray-200 text-lg whitespace-nowrap">Background:</label>
-                    <select
-                        id="backgroundSelect"
-                        className="p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full md:w-auto bg-gray-700 text-white"
-                        value={selectedBackground}
-                        onChange={(e) => setSelectedBackground(e.target.value)}
-                    >
-                        {backgroundOptions.map((option, index) => (
-                            <option key={index} value={option.url}>
-                                {option.label}
-                            </option>
-                        ))}
-                    </select>
-                </div>
 
                 <h2 id="dynamicMessage" className="text-xl font-semibold text-gray-100 mb-4 text-center">{dynamicMessageText}</h2> {/* Added text-center */}
                 <p className="text-lg text-gray-200 mb-4 text-center">{timerInfoText}</p> {/* Added text-center */}
